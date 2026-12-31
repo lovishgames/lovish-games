@@ -79,9 +79,9 @@ export default function App() {
               <button key={game.title} onClick={() => setActive(game)} className="game-tile text-left">
                 <div className="game-shot aspect-[4/3] overflow-hidden bg-[#1b1c1f]">
                   <img src={game.image} alt={game.title} loading="lazy" className="game-image w-full h-full object-cover" onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }} />
-                </div>
-                <div className="game-name px-3 py-3">
-                  <span className="font-medium text-sm md:text-[15px] truncate">{game.title}</span>
+                  <div className="game-name">
+                    <span className="font-semibold text-sm md:text-[15px]">{game.title}</span>
+                  </div>
                 </div>
               </button>
             ))}
