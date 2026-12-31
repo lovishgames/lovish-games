@@ -1,80 +1,147 @@
-@import "tailwindcss";
 
-@theme {
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+/* =================================
+   LOVISH GAMES — BLACK & GOLD THEME
+================================= */
 
-  --color-canvas: #0E1014;
-  --color-surface: #15181E;
-  --color-surface-elevated: #1C2028;
-  --color-line: rgba(255, 255, 255, 0.08);
-  --color-line-strong: rgba(255, 255, 255, 0.14);
-  --color-accent: #F97316;
-  --color-accent-hover: #FB923C;
-  --color-ink: #F4F5F7;
-  --color-ink-muted: #9BA2B0;
-  --color-ink-subtle: #6E7686;
+:root {
+  --lovish-black: #080808;
+  --lovish-dark: #111111;
+  --lovish-card: #171717;
+  --lovish-gold: #d4af37;
+  --lovish-gold-light: #f5d76e;
+  --lovish-text: #ffffff;
 }
 
-@layer base {
-  html {
-    background-color: #0E1014;
-    color: #F4F5F7;
-    font-family: var(--font-sans);
-    scroll-behavior: smooth;
-    color-scheme: dark;
-  }
-
-  body {
-    margin: 0;
-    min-height: 100vh;
-    background-color: #0E1014;
-    color: #F4F5F7;
-    overflow-x: hidden;
-  }
-
-  h1, h2, h3, h4 {
-    font-family: var(--font-display);
-  }
-
-  button, a, select, input, textarea {
-    outline-color: #F97316;
-  }
-
-  :focus-visible {
-    outline: 2px solid #F97316;
-    outline-offset: 2px;
-  }
+/* Main website */
+body {
+  background: var(--lovish-black) !important;
+  color: var(--lovish-text);
 }
 
-.headline-balance {
-  text-wrap: balance;
+/* Navbar */
+header,
+nav {
+  background: rgba(8, 8, 8, 0.96);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
 }
 
-/* Subtle dark scrollbar for desktop browsers */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+/* Navbar links */
+nav a,
+header a {
+  transition: color 0.25s ease;
 }
-::-webkit-scrollbar-track {
-  background: #0E1014;
+
+nav a:hover,
+header a:hover {
+  color: var(--lovish-gold-light);
 }
+
+/* Search bar */
+input[type="search"],
+input[type="text"] {
+  background: #171717;
+  color: white;
+  border: 1px solid #494020;
+  border-radius: 12px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+input[type="search"]:focus,
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--lovish-gold);
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.2);
+}
+
+/* Game cards */
+.game-card,
+[class*="GameCard"],
+article {
+  background: var(--lovish-card);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  border-radius: 16px;
+  overflow: hidden;
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* Dolly-zoom-inspired hover */
+.game-card:hover,
+[class*="GameCard"]:hover,
+article:hover {
+  transform: scale(1.045);
+  border-color: var(--lovish-gold);
+  box-shadow: 0 10px 35px rgba(212, 175, 55, 0.16);
+  z-index: 2;
+}
+
+/* Images inside game cards */
+.game-card img,
+[class*="GameCard"] img,
+article img {
+  transition: transform 0.45s ease;
+}
+
+.game-card:hover img,
+[class*="GameCard"]:hover img,
+article:hover img {
+  transform: scale(1.09);
+}
+
+/* Buttons */
+button {
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  border-color: var(--lovish-gold);
+}
+
+/* Golden accent text */
+.text-orange-500,
+.text-orange-400 {
+  color: var(--lovish-gold) !important;
+}
+
+/* Golden borders */
+.border-orange-500,
+.border-orange-400 {
+  border-color: var(--lovish-gold) !important;
+}
+
+/* Selection */
+::selection {
+  background: var(--lovish-gold);
+  color: #080808;
+}
+
+/* Scrollbar */
 ::-webkit-scrollbar-thumb {
-  background: #262B36;
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #353C4B;
+  background: #9c7b20;
+  border-radius: 10px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+::-webkit-scrollbar-thumb:hover {
+  background: var(--lovish-gold-light);
+}
+
+/* Mobile-friendly hover */
+@media (max-width: 768px) {
+  .game-card:hover,
+  [class*="GameCard"]:hover,
+  article:hover {
+    transform: none;
   }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
