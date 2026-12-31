@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Search, Play, ArrowLeft, ExternalLink } from 'lucide-react';
+import { Search, ArrowLeft, ExternalLink } from 'lucide-react';
 
 type Game = { title: string; category: string; url: string; image: string };
 
@@ -19,115 +19,78 @@ const GAMES: Game[] = [
   { title: 'Subway Surfers', category: 'Arcade', url: 'https://www.madkidgames.com/full/subway-surfers', image: 'https://m.media-amazon.com/images/I/814fiB3EjKL.png' },
 ];
 
-const CATEGORIES = ['All', 'Action', 'Arcade', 'Horror', 'Racing', 'Sports', 'Board'];
-
 export default function App() {
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState('All');
   const [active, setActive] = useState<Game | null>(null);
 
   const visible = useMemo(
-    () => GAMES.filter((game) =>
-      (category === 'All' || game.category === category) &&
-      game.title.toLowerCase().includes(query.trim().toLowerCase())
-    ),
-    [query, category]
+    () => GAMES.filter((game) => game.title.toLowerCase().includes(query.trim().toLowerCase())),
+    [query]
   );
 
   if (active) {
     return (
-      <main className="min-h-screen bg-[#080808] text-white">
-        <header className="flex flex-wrap items-center justify-between gap-3 px-5 md:px-10 py-4 border-b border-[#d4af37]/25">
-          <button onClick={() => setActive(null)} className="flex items-center gap-2 text-[#e5c45a] hover:text-white">
+      <main className="min-h-screen bg-[#101113] text-white">
+        <header className="site-header flex items-center justify-between gap-4 px-4 md:px-8 py-3">
+          <button onClick={() => setActive(null)} className="flex items-center gap-2 text-zinc-300 hover:text-white">
             <ArrowLeft size={18} /> All games
           </button>
-          <strong className="text-lg">{active.title}</strong>
-          <a href={active.url} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-sm text-[#e5c45a] hover:text-white">
+          <strong className="text-base md:text-lg">{active.title}</strong>
+          <a href={active.url} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-sm text-zinc-300 hover:text-white">
             Open in new tab <ExternalLink size={15} />
           </a>
         </header>
         <div className="max-w-6xl mx-auto p-3 md:p-6">
-          <div className="aspect-video bg-black overflow-hidden border border-white/10">
+          <div className="aspect-video bg-black overflow-hidden rounded-sm">
             <iframe title={active.title} src={active.url} className="w-full h-full" allow="fullscreen; autoplay; gamepad; pointer-lock; clipboard-write" allowFullScreen />
           </div>
-          <p className="text-sm text-zinc-500 mt-3">Some games don't allow embedding. If this one doesn't load, open it in a new tab.</p>
+          <p className="text-sm text-zinc-500 mt-3">If this game does not load here, open it in a new tab.</p>
         </div>
       </main>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#080808] text-white">
-      <header className="sticky top-0 z-30 bg-[#080808] border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-5 md:px-8 min-h-[76px] flex flex-wrap items-center justify-between gap-4 py-3">
-          <button onClick={() => { setCategory('All'); setQuery(''); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="flex items-center gap-3" aria-label="Lovish home">
-            <span className="text-2xl font-black tracking-[.12em]">LOVISH<span className="text-[#d4af37]">.</span></span>
+    <div className="min-h-screen bg-[#101113] text-white">
+      <header className="site-header sticky top-0 z-30">
+        <div className="max-w-[1500px] mx-auto px-4 md:px-7 min-h-[78px] flex items-center gap-5">
+          <button onClick={() => setQuery('')} aria-label="Lovish home" className="shrink-0">
+            <img src="/lovish-logo.svg" alt="Lovish Games" className="w-[154px] md:w-[176px] h-auto" />
           </button>
-          <label className="relative w-full sm:w-80">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#d4af37]" size={17} />
-            <input aria-label="Search games" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a game" className="w-full rounded-md bg-[#141414] border border-white/15 py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-zinc-500 outline-none focus:border-[#d4af37]" />
-          </label>
+          <button onClick={() => setQuery('')} className="hidden sm:block text-sm text-zinc-300 hover:text-white whitespace-nowrap">
+            All games
+          </button>
+          <div className="ml-auto relative w-full max-w-[330px]">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" size={17} />
+            <input
+              aria-label="Search games"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search"
+              className="search-field w-full pl-10 pr-4 py-2.5 text-sm"
+            />
+          </div>
         </div>
       </header>
 
-      <main>
-        <section className="border-b border-white/10">
-          <div className="max-w-7xl mx-auto px-5 md:px-8 py-12 md:py-16">
-            <p className="text-[#d4af37] text-xs font-semibold tracking-[.22em] uppercase mb-3">The game shelf</p>
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Pick a game.<br />Get playing.</h1>
-            <p className="mt-4 max-w-xl text-zinc-400 text-sm md:text-base">A collection of games to jump into whenever you feel like playing.</p>
-            <a href="#games" className="inline-flex items-center gap-2 mt-7 px-5 py-2.5 bg-[#d4af37] text-black text-sm font-semibold hover:bg-[#f0d36b] transition-colors">
-              Browse games <Play size={15} fill="currentColor" />
-            </a>
-          </div>
-        </section>
-
-        <section id="games" className="max-w-7xl mx-auto px-5 md:px-8 py-9 md:py-12">
-          <div className="flex items-end justify-between gap-4 mb-5">
-            <div>
-              <p className="text-xs uppercase tracking-[.18em] text-zinc-500">Browse the collection</p>
-              <h2 className="text-2xl font-semibold mt-1">Games</h2>
-            </div>
-            <span className="text-xs text-zinc-500">{visible.length} titles</span>
-          </div>
-
-          <div className="flex gap-2 overflow-x-auto pb-4 mb-4">
-            {CATEGORIES.map((item) => (
-              <button key={item} onClick={() => setCategory(item)} className={`whitespace-nowrap px-4 py-2 text-sm border transition-colors ${category === item ? 'bg-[#d4af37] border-[#d4af37] text-black font-semibold' : 'bg-transparent border-white/15 text-zinc-400 hover:border-[#d4af37] hover:text-white'}`}>
-                {item}
+      <main id="games" className="max-w-[1500px] mx-auto px-4 md:px-7 pt-7 pb-12">
+        {visible.length === 0 ? (
+          <p className="py-16 text-center text-sm text-zinc-500">No games found.</p>
+        ) : (
+          <div className="game-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 md:gap-5">
+            {visible.map((game) => (
+              <button key={game.title} onClick={() => setActive(game)} className="game-tile text-left">
+                <div className="game-shot aspect-[4/3] overflow-hidden bg-[#1b1c1f]">
+                  <img src={game.image} alt={game.title} loading="lazy" className="game-image w-full h-full object-cover" onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }} />
+                </div>
+                <div className="game-name px-3 py-3">
+                  <span className="font-medium text-sm md:text-[15px] truncate">{game.title}</span>
+                </div>
               </button>
             ))}
           </div>
-
-          {visible.length === 0 ? (
-            <p className="py-16 text-center text-sm text-zinc-500">No matches. Try a different game name.</p>
-          ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5">
-              {visible.map((game) => (
-                <button key={game.title} onClick={() => setActive(game)} className="group text-left bg-[#131313] border border-white/10 hover:border-[#d4af37]/70 transition-colors">
-                  <div className="aspect-[4/3] overflow-hidden bg-[#1b1b1b]">
-                    <img src={game.image} alt={game.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]" onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }} />
-                  </div>
-                  <div className="px-3 py-3">
-                    <p className="font-semibold text-sm md:text-base truncate">{game.title}</p>
-                    <div className="flex items-center justify-between gap-2 mt-2">
-                      <span className="text-xs text-zinc-500">{game.category}</span>
-                      <span className="text-xs text-[#d4af37] flex items-center gap-1"><Play size={11} fill="currentColor" /> Play</span>
-                    </div>
-                  </div>
-                </button>
-              ))}
-            </div>
-          )}
-        </section>
+        )}
       </main>
-
-      <footer className="border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-5 md:px-8 py-6 flex flex-wrap justify-between gap-2 text-xs text-zinc-600">
-          <span>LOVISH GAMES</span>
-          <span>© {new Date().getFullYear()} Lovish</span>
-        </div>
-      </footer>
     </div>
   );
 }
