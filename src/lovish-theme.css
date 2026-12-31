@@ -57,7 +57,7 @@ body {
   isolation: isolate;
   overflow: hidden;
   background: #202126;
-  perspective: 720px;
+  perspective: 900px;
   perspective-origin: 50% 50%;
 }
 
@@ -73,10 +73,10 @@ body {
 
 .game-image {
   display: block;
-  transform: scale(1.001) translateZ(0);
+  transform: translateZ(0) scale(1);
   transform-origin: center center;
   backface-visibility: hidden;
-  transition: transform 1100ms cubic-bezier(.18,.68,.22,1), filter 900ms ease;
+  transition: transform 1200ms cubic-bezier(.18,.68,.22,1), filter 900ms ease;
   will-change: transform;
 }
 
@@ -104,8 +104,10 @@ body {
 }
 
 .game-tile:hover .game-image {
-  transform: translateZ(105px) scale(1.30);
-  filter: saturate(1.10) contrast(1.045);
+  /* Dolly-zoom-style counter-movement: move the image plane back in perspective
+     while increasing lens-like scale to keep the central subject near its size. */
+  transform: translateZ(-95px) scale(1.23);
+  filter: saturate(1.08) contrast(1.04);
 }
 
 .game-tile:hover .game-name,
