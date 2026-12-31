@@ -81,11 +81,19 @@ body {
 }
 
 .game-name {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
   display: flex;
   align-items: center;
-  min-height: 46px;
-  background: #191a1e;
-  border-top: 1px solid #292b30;
+  min-height: 54px;
+  padding: 0 14px;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(0,0,0,.88));
+  opacity: 0;
+  transform: translateY(9px);
+  transition: opacity 260ms ease, transform 360ms cubic-bezier(.2,.75,.25,1);
+  pointer-events: none;
 }
 
 .game-tile:hover {
@@ -100,6 +108,12 @@ body {
   filter: saturate(1.10) contrast(1.045);
 }
 
+.game-tile:hover .game-name,
+.game-tile:focus-visible .game-name {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .game-tile:hover .game-shot::after { opacity: .25; }
 
 button { font: inherit; }
@@ -107,6 +121,7 @@ button { font: inherit; }
 @media (max-width: 640px) {
   .game-tile:hover { transform: none; }
   .game-tile:hover .game-image { transform: scale(1.06); }
+  .game-name { min-height: 46px; opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
