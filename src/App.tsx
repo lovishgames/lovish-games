@@ -57,10 +57,7 @@ export default function App() {
           <button onClick={() => setQuery('')} aria-label="Lovish home" className="shrink-0">
             <img src="/lovish-logo.svg" alt="Lovish Games" className="w-[154px] md:w-[176px] h-auto" />
           </button>
-          <button onClick={() => setQuery('')} className="hidden sm:block text-sm text-zinc-300 hover:text-white whitespace-nowrap">
-            All games
-          </button>
-          <div className="ml-auto relative w-full max-w-[330px]">
+<div className="ml-auto relative w-full max-w-[330px]">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" size={17} />
             <input
               aria-label="Search games"
