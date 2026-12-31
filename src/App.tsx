@@ -55,7 +55,7 @@ export default function App() {
       <header className="site-header sticky top-0 z-30">
         <div className="max-w-[1500px] mx-auto px-4 md:px-7 min-h-[78px] flex items-center gap-5">
           <button onClick={() => setQuery('')} aria-label="Lovish home" className="shrink-0">
-            <img src="/lovish-logo.svg" alt="Lovish Games" className="w-[154px] md:w-[176px] h-auto" />
+            <img src="/Regal%20Lion%20Gaming%20Logo.png" alt="Lovish Games" className="w-[154px] md:w-[176px] h-auto" />
           </button>
 <div className="ml-auto relative w-full max-w-[330px]">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" size={17} />
