@@ -1,0 +1,6 @@
+{
+  "name": "PlayVault",
+  "description": "A personal multi-game arcade hub for organizing, managing, and playing embedded web games in a focused theater player.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

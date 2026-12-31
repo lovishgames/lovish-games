@@ -1,0 +1,113 @@
+{
+  "entities": {
+    "Game": {
+      "title": "Game",
+      "description": "A publicly playable embedded web game stored in the shared lovish-games catalog.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display title of the embedded game."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Action", "Arcade", "Puzzle", "Strategy", "Racing", "Sports", "Card & Board"],
+          "description": "Genre shelf category."
+        },
+        "embedUrl": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 1000,
+          "pattern": "^https?://.+",
+          "description": "Validated HTTP/HTTPS iframe source URL."
+        },
+        "rawEmbed": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Optional original embed snippet for editing."
+        },
+        "thumbnail": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Optional root-relative preset artwork path or HTTPS/HTTP cover image URL."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional short description."
+        },
+        "controls": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Optional keyboard/mouse control hints."
+        },
+        "aspectMode": {
+          "type": "string",
+          "enum": ["16:9", "4:3", "fill"],
+          "description": "Default player stage aspect ratio."
+        },
+        "allowPermissions": {
+          "type": "array",
+          "description": "Bounded list of approved iframe allow permissions (max 8)."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "description": "Catalog visibility flag used to enforce public list queries."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the verified admin who published the game."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the game was published."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the game was last updated."
+        }
+      },
+      "required": [
+        "title",
+        "category",
+        "embedUrl",
+        "aspectMode",
+        "allowPermissions",
+        "visibility",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Server-managed marker document granting admin privileges to a UID.",
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether admin access is active."
+        }
+      },
+      "required": ["enabled"]
+    }
+  },
+  "firestore": {
+    "/games/{gameId}": {
+      "schema": { "$ref": "#/entities/Game" },
+      "description": "Publicly readable catalog of embedded games. Writes require a verified admin."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Console-managed admin allowlist markers. Client writes are forbidden."
+    }
+  }
+}

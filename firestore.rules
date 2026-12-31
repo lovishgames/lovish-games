@@ -1,0 +1,147 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'lovishm875@gmail.com'
+        || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidCategory(category) {
+      return category in ['Action', 'Arcade', 'Puzzle', 'Strategy', 'Racing', 'Sports', 'Card & Board'];
+    }
+
+    function isValidAspectMode(mode) {
+      return mode in ['16:9', '4:3', 'fill'];
+    }
+
+    function isValidThumbnail(url) {
+      return url is string
+        && url.size() <= 1000
+        && (
+          url.matches('^https?://.+')
+          || url.matches('^/src/assets/images/[a-zA-Z0-9_\\-\\.]+$')
+        );
+    }
+
+    function isValidGame(data) {
+      return data.keys().hasAll([
+        'title',
+        'category',
+        'embedUrl',
+        'aspectMode',
+        'allowPermissions',
+        'visibility',
+        'ownerId',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'title',
+        'category',
+        'embedUrl',
+        'rawEmbed',
+        'thumbnail',
+        'description',
+        'controls',
+        'aspectMode',
+        'allowPermissions',
+        'visibility',
+        'ownerId',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.title is string && data.title.size() >= 1 && data.title.size() <= 80
+      && data.category is string && isValidCategory(data.category)
+      && data.embedUrl is string && data.embedUrl.size() >= 8 && data.embedUrl.size() <= 1000 && data.embedUrl.matches('^https?://.+')
+      && (!('rawEmbed' in data) || (data.rawEmbed is string && data.rawEmbed.size() <= 2000))
+      && (!('thumbnail' in data) || isValidThumbnail(data.thumbnail))
+      && (!('description' in data) || (data.description is string && data.description.size() <= 500))
+      && (!('controls' in data) || (data.controls is string && data.controls.size() <= 240))
+      && data.aspectMode is string && isValidAspectMode(data.aspectMode)
+      && data.allowPermissions is list
+      && data.allowPermissions.size() <= 8
+      && data.allowPermissions.hasOnly([
+        'fullscreen',
+        'autoplay',
+        'gamepad',
+        'clipboard-write',
+        'pointer-lock',
+        'accelerometer',
+        'gyroscope',
+        'encrypted-media'
+      ])
+      && data.visibility == 'public'
+      && data.ownerId is string && isValidId(data.ownerId)
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    // Public game catalog: readable by everyone, writable only by verified admins
+    match /games/{gameId} {
+      allow get: if isValidId(gameId) && (resource == null || existing().visibility == 'public' || isAdmin());
+      allow list: if existing().visibility == 'public';
+
+      allow create: if isAdmin()
+        && isValidId(gameId)
+        && isValidGame(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidId(gameId)
+        && isValidGame(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title',
+          'category',
+          'embedUrl',
+          'rawEmbed',
+          'thumbnail',
+          'description',
+          'controls',
+          'aspectMode',
+          'allowPermissions',
+          'updatedAt'
+        ]);
+
+      allow delete: if isAdmin() && isValidId(gameId);
+    }
+
+    // Console-managed admin allowlist (never writable from clients)
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow list, create, update, delete: if false;
+    }
+  }
+}
