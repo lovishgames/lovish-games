@@ -39,15 +39,26 @@ export default function App() {
           <strong className="text-base md:text-lg">{active.title}</strong>
         </header>
         <div className="h-[calc(100vh-3rem)] w-full overflow-hidden bg-black">
-          <iframe
-            title={active.title}
-            src={active.url}
-            className="block h-full w-full border-0"
-            sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-orientation-lock"
-            allow="fullscreen; autoplay; gamepad; pointer-lock"
-            allowFullScreen
-            referrerPolicy="strict-origin-when-cross-origin"
-          />
+          {active.title === 'Minecraft' ? (
+            <iframe
+              id="vault-iframe"
+              src="https://mathlibassets.calcmath.net/embed/minecraft-112/index.html"
+              className="block h-full w-full border-0"
+              allow="autoplay; fullscreen; gamepad; pointer-lock"
+              allowFullScreen
+              referrerPolicy="origin"
+            />
+          ) : (
+            <iframe
+              title={active.title}
+              src={active.url}
+              className="block h-full w-full border-0"
+              sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-orientation-lock"
+              allow="fullscreen; autoplay; gamepad; pointer-lock"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          )}
         </div>
       </main>
     );
