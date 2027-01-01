@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Search, ArrowLeft, ExternalLink } from 'lucide-react';
+import { Search, ArrowLeft } from 'lucide-react';
 
 type Game = { title: string; category: string; url: string; image: string };
 
@@ -36,15 +36,22 @@ export default function App() {
             <ArrowLeft size={18} /> All games
           </button>
           <strong className="text-base md:text-lg">{active.title}</strong>
-          <a href={active.url} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-sm text-zinc-300 hover:text-white">
-            Open in new tab <ExternalLink size={15} />
-          </a>
         </header>
         <div className="max-w-6xl mx-auto p-3 md:p-6">
           <div className="aspect-video bg-black overflow-hidden rounded-sm">
-            <iframe title={active.title} src={active.url} className="w-full h-full" allow="fullscreen; autoplay; gamepad; pointer-lock; clipboard-write" allowFullScreen />
+            <iframe
+              title={active.title}
+              src={active.url}
+              className="w-full h-full"
+              sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-orientation-lock"
+              allow="fullscreen; autoplay; gamepad; pointer-lock"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
           </div>
-          <p className="text-sm text-zinc-500 mt-3">If this game does not load here, open it in a new tab.</p>
+          <p className="text-sm text-zinc-500 mt-3">
+            This game is running in a restricted frame. Pop-up windows and redirects out of Lovish Games are blocked where the browser supports iframe sandboxing. Ads displayed inside a game's own frame may still be controlled by the game provider.
+          </p>
         </div>
       </main>
     );
@@ -57,7 +64,7 @@ export default function App() {
           <button onClick={() => setQuery('')} aria-label="Lovish home" className="shrink-0">
             <img src="/Regal%20Lion%20Gaming%20Logo.png" alt="Lovish Games" className="w-[154px] md:w-[176px] h-auto" />
           </button>
-<div className="ml-auto relative w-full max-w-[330px]">
+          <div className="ml-auto relative w-full max-w-[330px]">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" size={17} />
             <input
               aria-label="Search games"
