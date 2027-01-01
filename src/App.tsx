@@ -41,12 +41,13 @@ export default function App() {
         <div className="h-[calc(100vh-3rem)] w-full overflow-hidden bg-black">
           {active.title === 'Minecraft' ? (
             <iframe
-              id="vault-iframe"
               src="https://mathlibassets.calcmath.net/embed/minecraft-112/index.html"
-              className="block h-full w-full border-0"
-              allow="autoplay; fullscreen; gamepad; pointer-lock"
+              title="Minecraft"
+              allow="autoplay; fullscreen *; gamepad; pointer-lock"
+              sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms allow-modals allow-orientation-lock allow-presentation"
               allowFullScreen
-              referrerPolicy="origin"
+              referrerPolicy="no-referrer"
+              className="w-full h-full block border-0 bg-[#07080A]"
             />
           ) : (
             <iframe
