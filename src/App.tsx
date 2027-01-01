@@ -17,7 +17,7 @@ const GAMES: Game[] = [
   { title: "Five Nights at Freddy's", category: 'Horror', url: 'https://www.madkidgames.com/full/five-nights-at-freddys', image: 'https://m.media-amazon.com/images/I/81+P6YZOiBL.png' },
   { title: 'Geometry Dash', category: 'Arcade', url: 'https://www.madkidgames.com/full/geometry-dash', image: 'https://m.media-amazon.com/images/I/61mVIP6Oo1L.png' },
   { title: 'Subway Surfers', category: 'Arcade', url: 'https://www.madkidgames.com/full/subway-surfers', image: 'https://m.media-amazon.com/images/I/814fiB3EjKL.png' },
-  { title: 'Minecraft', category: 'Sandbox', url: 'https://mathlibassets.calcmath.net/embed/minecraft-112/index.html', image: 'https://upload.wikimedia.org/wikipedia/en/5/51/Minecraft_cover.png' },
+  { title: 'Minecraft', category: 'Sandbox', url: 'https://mathlibassets.calcmath.net/embed/minecraft-112/index.html', image: 'https://images.stopgame.ru/games/logos/11972/c896x896/EHSfgnTQUVhDyC5BTNbNJA/minecraft-square.jpg' },
 ];
 
 export default function App() {
