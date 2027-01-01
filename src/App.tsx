@@ -17,6 +17,7 @@ const GAMES: Game[] = [
   { title: "Five Nights at Freddy's", category: 'Horror', url: 'https://www.madkidgames.com/full/five-nights-at-freddys', image: 'https://m.media-amazon.com/images/I/81+P6YZOiBL.png' },
   { title: 'Geometry Dash', category: 'Arcade', url: 'https://www.madkidgames.com/full/geometry-dash', image: 'https://m.media-amazon.com/images/I/61mVIP6Oo1L.png' },
   { title: 'Subway Surfers', category: 'Arcade', url: 'https://www.madkidgames.com/full/subway-surfers', image: 'https://m.media-amazon.com/images/I/814fiB3EjKL.png' },
+  { title: 'Minecraft', category: 'Sandbox', url: 'https://mathlibassets.calcmath.net/embed/minecraft-112/index.html', image: 'https://upload.wikimedia.org/wikipedia/en/5/51/Minecraft_cover.png' },
 ];
 
 export default function App() {
@@ -30,28 +31,23 @@ export default function App() {
 
   if (active) {
     return (
-      <main className="min-h-screen bg-[#101113] text-white">
-        <header className="site-header flex items-center justify-between gap-4 px-4 md:px-8 py-3">
+      <main className="h-screen w-screen overflow-hidden bg-black text-white">
+        <header className="site-header relative z-10 flex h-12 items-center justify-between gap-4 px-4 md:px-6">
           <button onClick={() => setActive(null)} className="flex items-center gap-2 text-zinc-300 hover:text-white">
             <ArrowLeft size={18} /> All games
           </button>
           <strong className="text-base md:text-lg">{active.title}</strong>
         </header>
-        <div className="max-w-6xl mx-auto p-3 md:p-6">
-          <div className="aspect-video bg-black overflow-hidden rounded-sm">
-            <iframe
-              title={active.title}
-              src={active.url}
-              className="w-full h-full"
-              sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-orientation-lock"
-              allow="fullscreen; autoplay; gamepad; pointer-lock"
-              allowFullScreen
-              referrerPolicy="strict-origin-when-cross-origin"
-            />
-          </div>
-          <p className="text-sm text-zinc-500 mt-3">
-            This game is running in a restricted frame. Pop-up windows and redirects out of Lovish Games are blocked where the browser supports iframe sandboxing. Ads displayed inside a game's own frame may still be controlled by the game provider.
-          </p>
+        <div className="h-[calc(100vh-3rem)] w-full overflow-hidden bg-black">
+          <iframe
+            title={active.title}
+            src={active.url}
+            className="block h-full w-full border-0"
+            sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-orientation-lock"
+            allow="fullscreen; autoplay; gamepad; pointer-lock"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
         </div>
       </main>
     );
